@@ -624,7 +624,14 @@ require("lazy").setup({
 
 	{
 		"GCBallesteros/jupytext.nvim",
-		config = true,
+		opts = {
+			style = "percent",
+			custom_language_formatting = {
+				-- jupytext >= 1.19 requires ".R" (uppercase) for R notebooks
+				R = { extension = "R", style = "percent", force_ft = "r" },
+				r = { extension = "R", style = "percent", force_ft = "r" },
+			},
+		},
 		-- Depending on your nvim distro or config you may need to make the loading not lazy
 		-- lazy=false,
 	},
